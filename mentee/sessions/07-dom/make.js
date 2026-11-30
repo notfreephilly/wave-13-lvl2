@@ -68,7 +68,7 @@ function createSongElement({ title, plays, isFavourite }) {
 }
 
 function renderSongs() {
-    songContainer.textContent = "";
+    // songContainer.textContent = "";
 
     if (songs.length === 0) {
         summary.textContent = "Nothing here yet";
@@ -84,4 +84,5 @@ function renderSongs() {
     summary.textContent = `${favourites} favourites of  ${songs.length}`;
 }
 
+renderSongs();
 renderSongs();
