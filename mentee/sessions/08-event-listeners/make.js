@@ -10,14 +10,15 @@ const form = document.getElementById('song-form');
 const input = document.getElementById('song-title');
 const numberOfPlays = document.getElementById('song-plays');
 const deleteFavsBtn = document.getElementById('delete-favorites');
+const favoriteAllBtn = document.getElementById('favorite-all')
 
-
-// Data changes
 let songs = [
     { id: 1, title: "Blue", plays: 12, isFavourite: true },
     { id: 2, title: "Rush", plays: 40, isFavourite: false },
     { id: 3, title: "Home", plays: 3, isFavourite: false },
 ];
+
+// Data changes
 
 
 
@@ -38,6 +39,8 @@ function addSongs(title, plays) {
 function toggleFav(id) {
     const song = songs.find((song) => song.id === id);
 
+    if (!song) return;
+
     if (song) {
         song.isFavourite = !song.isFavourite;
     }
@@ -55,12 +58,17 @@ function deleteAllFavorites() {
     renderSongs();
 }
 
+// function favoriteAllSongs() {
+//     songs = songs.filter((song) => song.isFavourite);
+//     renderSongs();
+// }
+
 
 
 // Drawing
 
-function createSongElement(songs) {
-    const { id, title, plays, isFavourite } = songs;
+function createSongElement(song) {
+    const { id, title, plays, isFavourite } = song;
     const songElement = document.createElement("li");
 
     songElement.textContent = `${title} - ${plays} plays`
@@ -78,6 +86,7 @@ function createSongElement(songs) {
     const deleteBtn = document.createElement('button');
     deleteBtn.textContent = "Remove";
     deleteBtn.addEventListener("click", () => deleteSong(id));
+
 
     songElement.append(toggleBtn, deleteBtn)
 
@@ -116,7 +125,7 @@ form.addEventListener("submit", (event) => {
 
     const songTitle = input.value.trim();
     const plays = Number(numberOfPlays.value);
-    if (!songTitle || !plays) return;
+    if (!songTitle || numberOfPlays.value.trim() === "") return;
 
 
     addSongs(songTitle, plays);
@@ -126,11 +135,19 @@ form.addEventListener("submit", (event) => {
 
 })
 
+
 deleteFavsBtn.addEventListener("click", () => {
     deleteAllFavorites();
 })
 
 renderSongs();
+
+
+// favoriteAllBtn.addEventListener('click', () => {
+//     favoriteAllSongs();
+// })
+
+
 
 
 // The task
