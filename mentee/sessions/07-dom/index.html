@@ -10,11 +10,25 @@
 </head>
 
 <body>
-  <!-- <h1>Session 07</h1> -->
-  <!-- // <h1>My Tasks</h1> -->
+  <h1>Session 07</h1>
+  <h1>My Tasks</h1>
   <!-- // <ul id="task-list"></ul> -->
   <!-- Build your page here. From session 7 the markup is part of the work:
        a heading, something for a summary, and an empty list with an id. -->
+
+  <form id="task-form">
+    <input id="task-input" type="text" placeholder="Enter a task" required />
+
+    <select id="priority-select">
+      <option value="1">Urgent</option>
+      <option value="2">Medium</option>
+      <option value="3">Low</option>
+    </select>
+
+    <button type="submit">Add Task</button>
+  </form>
+
+  <ul id="task-list"></ul>
 
   <!-- CHANGE THE FILE NAME BELOW: predict.js, parsons.js or make.js -->
 
