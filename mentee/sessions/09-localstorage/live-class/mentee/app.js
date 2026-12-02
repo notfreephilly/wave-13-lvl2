@@ -75,7 +75,13 @@ const defaultProfile = {
 // Also open DevTools → Application → Local Storage to see the values.
 
 function testStorage() {
-  // your code here
+  localStorage.setItem("userName", "Alex Rivera");
+  localStorage.setItem("userAge", String(28));
+  localStorage.setItem("isDark", String(false));
+
+  console.log(localStorage.getItem("userName"));
+  console.log(localStorage.getItem("userAge"));
+  console.log(localStorage.getItem("isDark"));
 }
 
 testStorage();
@@ -104,7 +110,29 @@ testStorage();
 // Call testObjectStorage().
 
 function testObjectStorage() {
-  // your code here
+  const skillsArray = ["JS", "CSS", "React"];
+
+  localStorage.setItem("badSkills", skillsArray);
+
+  console.log(localStorage.getItem("badSkills"));
+
+  localStorage.setItem("goodSkills", JSON.stringify(skillsArray));
+  const string = localStorage.getItem("goodSkills");
+  console.log(string);
+
+  const parseString = JSON.parse(string);
+  console.log(parseString[2]);
+
+  const user = {
+    name: "Alex",
+    age: 28,
+  };
+
+  console.log(localStorage.setItem("user", JSON.stringify(user)));
+
+  const getUser = JSON.parse(localStorage.getItem("user"));
+  console.log(getUser);
+  console.log(getUser.name);
 }
 
 testObjectStorage();
@@ -145,7 +173,18 @@ function getCurrentSkills() {
 }
 
 function saveProfile() {
-  // your code here
+  const profileData = {
+    bio: document.getElementById("bio-input").value,
+    skills: getCurrentSkills(),
+    status: document.getElementById("status-select").value,
+    darkMode: document.body.classList.contains("dark"),
+  };
+
+  localStorage.setItem("profileData", JSON.stringify(profileData));
+
+  const statusEl = document.getElementById("storage-status");
+  statusEl.textContent = "✅ Saved at " + new Date().toLocaleTimeString();
+  statusEl.className = "saved";
 }
 
 // Wire up the Save button:

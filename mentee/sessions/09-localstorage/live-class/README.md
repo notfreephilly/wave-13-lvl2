@@ -9,10 +9,10 @@
 Think of it like a small notepad that lives in the user's browser. You write something down, close the page, come back tomorrow — the note is still there.
 
 ```js
-localStorage.setItem("username", "Alex");  // write
-localStorage.getItem("username");           // read → "Alex"
-localStorage.removeItem("username");        // delete one
-localStorage.clear();                       // delete everything
+localStorage.setItem("username", "Alex"); // write
+localStorage.getItem("username"); // read → "Alex"
+localStorage.removeItem("username"); // delete one
+localStorage.clear(); // delete everything
 ```
 
 ---
@@ -30,21 +30,25 @@ localStorage gives users a persistent experience without a server or database �
 ### The Four Methods
 
 **`setItem(key, value)`** — saves a value
+
 ```js
 localStorage.setItem("theme", "dark");
 ```
 
 **`getItem(key)`** — reads a value (returns `null` if key doesn't exist)
+
 ```js
 const theme = localStorage.getItem("theme"); // "dark"
 ```
 
 **`removeItem(key)`** — deletes one specific key
+
 ```js
 localStorage.removeItem("theme");
 ```
 
 **`clear()`** — deletes everything for this domain
+
 ```js
 localStorage.clear(); // use carefully — removes ALL stored data
 ```
@@ -102,7 +106,7 @@ Every app that uses localStorage follows the same pattern on startup:
 function loadData() {
   const raw = localStorage.getItem("myAppData");
   if (!raw) {
-    renderDefaults();   // first visit — nothing saved yet
+    renderDefaults(); // first visit — nothing saved yet
     return;
   }
   const data = JSON.parse(raw);
@@ -135,24 +139,30 @@ You can see all saved key-value pairs, edit them, and delete them. Invaluable fo
 ## ⚠️ Common Mistakes
 
 1. **Storing objects without `JSON.stringify`**
+
    ```js
    localStorage.setItem("data", myObject); // ❌ saves "[object Object]"
    localStorage.setItem("data", JSON.stringify(myObject)); // ✅
    ```
 
 2. **Reading without `JSON.parse`**
+
    ```js
    const data = localStorage.getItem("data"); // ❌ a string, not an object
    const data = JSON.parse(localStorage.getItem("data")); // ✅
    ```
 
 3. **Not checking for null on first load**
+
    ```js
    const data = JSON.parse(localStorage.getItem("key")); // ❌ null on first load
-   if (!localStorage.getItem("key")) { return; }         // ✅ check first
+   if (!localStorage.getItem("key")) {
+     return;
+   } // ✅ check first
    ```
 
 4. **Using `clear()` in production**
+
    ```js
    localStorage.clear(); // ❌ deletes ALL data for the domain
    localStorage.removeItem("myKey"); // ✅ delete only what you own
