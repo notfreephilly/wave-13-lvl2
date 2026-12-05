@@ -5,15 +5,109 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fitness Tracker</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous"> -->
     <link rel="stylesheet" href="/Level-2-Final-Project/styles.css">
+    <script src="https://kit.fontawesome.com/6bfe87094e.js" crossorigin="anonymous"></script>
 </head>
 
 <body>
-    <h1>Fitness Tracker</h1>
+    <header>
+        <h1>Fit Log</h1>
+        <nav class="nav-container">
+            <ul>
+                <li><a href="/Level-2-Final-Project/index.html">Dashboard</a></li>
+                <li><a href="/Level-2-Final-Project/library/library.html">Library</a></li>
+                <li><a href="/Level-2-Final-Project/contact/contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
 
-    <script src="app.js"></script>
+    <main class="container-main">
+
+        <div class="intro">
+            <h2>Welcome back!</h2>
+            <h3>(sum workouts) tracked so far!</h3>
+        </div>
+
+        <div class="dashboard-workouts">
+            <div class="workouts-container">
+                <div>
+                    <h2>My Workouts</h2>
+                    <button id="create-workout-btn"><i class="fa-solid fa-plus"></i></button>
+                </div>
+                <section id="my-workouts">
+                    <ul id="my-workouts-list">
+
+                    </ul>
+                </section>
+            </div>
+
+            <div class="workouts-container">
+                <div>
+                    <h2>Suggested Exercises</h2>
+                </div>
+                <section id="suggested-exercises">
+                    <ul id="suggested-exercises-list">
+
+                    </ul>
+                </section>
+            </div>
+        </div>
+
+        <div class="dashbaord-logged">
+            <div>
+                <h2>Logged Workouts</h2>
+            </div>
+
+
+            <div class="logged-workouts">
+                <div class="title-container">
+                    <h4>Title</h4>
+                    <ul id="title-list">
+                    </ul>
+                </div>
+
+                <div class="type-container">
+                    <h4>Type</h4>
+                    <ul id="type-list">
+
+                    </ul>
+                </div>
+
+                <div class="duration-container">
+                    <h4>Duration</h4>
+                    <ul id="duration-list">
+
+                    </ul>
+                </div>
+
+                <div class="date-container">
+                    <h4>Date</h4>
+                    <ul id="date-list">
+
+                    </ul>
+
+                </div>
+
+                <div class="filter-group">
+                    <label for="filter-select">Filer: </label>
+                    <select id="filer-select">
+                        <option>--- Select ---</option>
+                        <option value="cardio">Cardio</option>
+                        <option value="strength">Strength</option>
+                        <option value="flexibility">Flexibility</option>
+                    </select>
+                </div>
+
+
+
+            </div>
+        </div>
+
+    </main>
+
+    <script src="app.js" defer></script>
 </body>
 
 </html>

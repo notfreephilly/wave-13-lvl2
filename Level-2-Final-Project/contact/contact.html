@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact</title>
+    <link rel="stylesheet" href="/Level-2-Final-Project/contact/contact.css">
+    <script src="https://kit.fontawesome.com/6bfe87094e.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <header>
+        <h1>Fit Log</h1>
+        <nav class="nav-container">
+            <ul>
+                <li><a href="/Level-2-Final-Project/index.html">Dashboard</a></li>
+                <li><a href="/Level-2-Final-Project/library/library.html">Library</a></li>
+                <li><a href="/Level-2-Final-Project/contact/contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="layout">
+        <div class="contact-intro">
+            <h2>We want to hear from you!</h2>
+            <p>Please fill out the form below and our team will get back to you as soon as possible.</p>
+        </div>
+
+        <div class="contact-form">
+            <form>
+                <label for="f-name">First Name: </label>
+                <input type="text" placeholder="e.g. Jane Doe" required>
+                <br>
+                <label for="l-name">Last Name: </label>
+                <input type="text" placeholder="e.g. Jane Doe" required>
+                <br>
+                <label for="email">Email: </label>
+                <input type="email" placeholder="example@gmail.com" required>
+                <br>
+                <label for="phone">Phone: </label>
+                <input type="tel" placeholder="123-456-7890">
+                <br>
+                <label for="message">Message:</label>
+                <br>
+                <textarea id="message" placeholder="Type here..." rows="10" cols="75"></textarea>
+                <br>
+                <button type="submit">Submit</button>
+            </form>
+        </div>
+
+    </main>
+
+    <script src="app.js" defer></script>
+</body>
+
+</html>
