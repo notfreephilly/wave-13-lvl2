@@ -169,7 +169,7 @@ testObjectStorage();
 //     .map(li => li.textContent)
 
 function getCurrentSkills() {
-  // your code here
+  return Array.from(document.querySelectorAll("#skills-list li")).map(li => li.textContent);
 }
 
 function saveProfile() {
@@ -214,7 +214,9 @@ document.getElementById("save-btn").addEventListener("click", saveProfile);
 // the count can never go stale.
 
 function updateCharCount() {
-  // your code here
+  const len = document.getElementById('bio-input').value.length;
+
+  document.getElementById('char-count').textContent = len + " / 200";
 }
 
 // ----------------------------------------------------------
@@ -273,7 +275,13 @@ function updateCharCount() {
 //     case, resetting while in dark mode leaves the page dark.
 
 function applyDarkMode(isDark) {
-  // your code here
+  if (isDark) {
+    document.classList.add("dark");
+    document.getElementById('theme-btn').textContent = "☀️ Light Mode";
+  } else {
+    document.body.classList.remove("dark");
+    document.getElementById('theme-btn').textContent = "🌙 Dark Mode";
+  }
 }
 
 // Then declare a function called renderWithDefaults.
@@ -297,7 +305,14 @@ function renderWithDefaults() {
 }
 
 function loadProfile() {
-  // your code here
+  const saved = localStorage.getItem("profileData");
+
+  if (!saved) {
+    renderWithDefaults();
+    return;
+  }
+
+  const profileData = JSON.parse(saved)
 }
 
 // ----------------------------------------------------------
@@ -329,7 +344,12 @@ function loadProfile() {
 //    to "Reset to Defaults" so the label matches the behaviour.
 
 function resetProfile() {
-  // your code here
+  localStorage.removeItem("profileData");
+  renderWithDefaults();
+
+  const statusEl = document.getElementById('storage-status');
+  statusEl.textContent = "↩️ Reset to defaults";
+  statusEl.className = "cleared"
 }
 
 document.getElementById("clear-btn").addEventListener("click", resetProfile);

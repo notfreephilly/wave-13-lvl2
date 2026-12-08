@@ -1,0 +1,587 @@
+/* ========================================
+   CSS VARIABLES
+======================================== */
+
+:root {
+    --color-primary: #059669;
+    --color-primary-hover: #047857;
+    --color-primary-light: #ecfdf5;
+
+    --color-background: #f5f7fa;
+    --color-surface: #ffffff;
+    --color-surface-secondary: #f8fafc;
+
+    --color-text: #0f172a;
+    --color-text-secondary: #64748b;
+    --color-border: #e2e8f0;
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+
+    --transition: 180ms ease;
+}
+
+
+/* ========================================
+   CSS RESET
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    font-family: Inter, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text);
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+    font: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+    margin: 0;
+    overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    text-wrap: balance;
+}
+
+p {
+    text-wrap: pretty;
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    cursor: pointer;
+}
+
+a:focus-visible,
+button:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 4px;
+}
+
+
+/* ========================================
+   HEADER + NAVIGATION
+======================================== */
+
+header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 24px 16px 20px;
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+}
+
+header h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    color: var(--color-primary);
+}
+
+header h3 {
+    font-size: 1.8rem;
+    letter-spacing: -1.5px;
+    font-style: italic;
+}
+
+.nav-container {
+    width: 100%;
+    max-width: 420px;
+}
+
+.nav-container ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-container a {
+    display: block;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background-color var(--transition),
+        color var(--transition);
+}
+
+.nav-container a:hover {
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
+}
+
+
+/* ========================================
+   MAIN CONTAINER
+======================================== */
+
+.container-main {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 24px 64px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+
+/* ========================================
+   INTRODUCTION
+======================================== */
+
+.intro {
+    padding: 8px 0;
+}
+
+.intro h2 {
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.intro h3 {
+    margin-top: 6px;
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--color-text-secondary);
+}
+
+
+/* ========================================
+   WORKOUT DASHBOARD
+======================================== */
+
+.dashboard-workouts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+}
+
+.workouts-container {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 320px;
+    padding: 24px;
+
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+}
+
+.workouts-container h2,
+.dashboard-logged h2 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.4px;
+}
+
+.workouts-container>div:first-child {
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+}
+
+.card-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+
+/* ========================================
+   CREATE WORKOUT BUTTON
+======================================== */
+
+#create-workout-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+
+    border: none;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-primary);
+    color: white;
+
+    transition: background-color var(--transition),
+        transform var(--transition);
+}
+
+#create-workout-btn:hover {
+    background-color: var(--color-primary-hover);
+    transform: translateY(-2px);
+}
+
+#create-workout-btn:active {
+    transform: scale(0.95);
+}
+
+
+/* ========================================
+   WORKOUT + EXERCISE LISTS
+======================================== */
+
+#my-workouts,
+#suggested-exercises {
+    flex: 1;
+    min-height: 200px;
+    max-height: 340px;
+    margin-top: 20px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border) transparent;
+}
+
+#my-workouts-list,
+#suggested-exercises-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#my-workouts-list li,
+#suggested-exercises-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding: 14px 16px;
+    background-color: var(--color-surface-secondary);
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+
+    font-size: 0.9rem;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+
+    transition: background-color var(--transition),
+        border-color var(--transition);
+}
+
+#my-workouts-list li:hover,
+#suggested-exercises-list li:hover {
+    background-color: var(--color-primary-light);
+    border-color: #a7f3d0;
+}
+
+
+/* ========================================
+   LOGGED WORKOUTS DASHBOARD
+======================================== */
+
+.dashboard-logged {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    width: 100%;
+    min-height: 360px;
+    padding: 24px;
+
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+}
+
+.dashboard-logged h2 {
+    font-size: 1.25rem;
+}
+
+.logged-workouts {
+    display: grid;
+    grid-template-columns:
+        minmax(160px, 2fr) minmax(110px, 1fr) minmax(100px, 1fr) minmax(120px, 1fr);
+
+    align-items: start;
+    row-gap: 16px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+}
+
+
+/* ========================================
+   LOGGED WORKOUT COLUMNS
+======================================== */
+
+.title-container,
+.type-container,
+.duration-container,
+.date-container {
+    grid-row: 2;
+    min-width: 0;
+}
+
+.title-container {
+    grid-column: 1;
+}
+
+.type-container {
+    grid-column: 2;
+}
+
+.duration-container {
+    grid-column: 3;
+}
+
+.date-container {
+    grid-column: 4;
+}
+
+.logged-workouts h4 {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 12px 16px;
+
+    background-color: var(--color-surface-secondary);
+    border-bottom: 1px solid var(--color-border);
+
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--color-text-secondary);
+}
+
+.title-container h4 {
+    border-top-left-radius: var(--radius-sm);
+}
+
+.date-container h4 {
+    border-top-right-radius: var(--radius-sm);
+}
+
+.logged-workouts ul li {
+    display: flex;
+    align-items: center;
+
+    height: 56px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--color-border);
+
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+#title-list li {
+    font-weight: 500;
+    color: var(--color-text);
+}
+
+
+/* ========================================
+   FILTER
+======================================== */
+
+.filter-group {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: end;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.filter-group label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+}
+
+.filter-group select {
+    min-width: 150px;
+    padding: 10px 14px;
+
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+
+    color: var(--color-text);
+    font-size: 0.85rem;
+    cursor: pointer;
+
+    transition: border-color var(--transition);
+}
+
+.filter-group select:hover {
+    border-color: var(--color-primary);
+}
+
+
+/* ========================================
+   TABLET RESPONSIVENESS
+======================================== */
+
+@media (max-width: 768px) {
+    .container-main {
+        padding: 28px 20px 48px;
+        gap: 20px;
+    }
+
+    .dashboard-workouts {
+        gap: 16px;
+    }
+
+    .workouts-container,
+    .dashboard-logged {
+        padding: 20px;
+    }
+
+    .workouts-container h2 {
+        font-size: 1rem;
+    }
+
+    .logged-workouts {
+        grid-template-columns:
+            minmax(140px, 2fr) minmax(100px, 1fr) minmax(90px, 1fr) minmax(110px, 1fr);
+    }
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 600px) {
+    header {
+        padding: 20px 12px 16px;
+        gap: 12px;
+    }
+
+    header h1 {
+        font-size: 1.75rem;
+    }
+
+    .nav-container ul {
+        gap: 4px;
+    }
+
+    .nav-container a {
+        padding: 10px 14px;
+        font-size: 0.85rem;
+    }
+
+    .container-main {
+        padding: 24px 16px 40px;
+    }
+
+    .intro h3 {
+        font-size: 0.9rem;
+    }
+
+    .dashboard-workouts {
+        grid-template-columns: 1fr;
+    }
+
+    .workouts-container {
+        min-height: 280px;
+        padding: 20px;
+    }
+
+    .workouts-container h2 {
+        font-size: 1.1rem;
+    }
+
+    #my-workouts,
+    #suggested-exercises {
+        min-height: 160px;
+    }
+
+    .dashboard-logged {
+        min-width: 0;
+        padding: 20px 16px;
+        gap: 16px;
+    }
+
+    .filter-group {
+        justify-self: start;
+    }
+
+    .logged-workouts h4,
+    .logged-workouts ul li {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+}
+
+
+/* ========================================
+   REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
