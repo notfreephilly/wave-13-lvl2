@@ -368,14 +368,28 @@ document.getElementById("clear-btn").addEventListener("click", resetProfile);
 // (Same as Event Listeners lesson — copy your logic here)
 
 function addSkillToPage(skillName) {
-  // your code here
+  const skillsList = document.getElementById('skills-list');
+  const li = document.createElement('li');
+  li.textContent = skillName;
+
+  li.addEventListener('click', function () {
+    li.remove();
+    updateSkillCount();
+    saveProfile()
+  })
+
+  skillsList.appendChild(li);
+  updateSkillCount()
 }
 
 // Declare a function called updateSkillCount.
 // Updates #skill-count with the current number of skills.
 
 function updateSkillCount() {
-  // your code here
+  const skillsList = document.getElementById('skills-list');
+  const skillCount = document.getElementById('skill-count');
+
+  skillCount.textContent = skillsList.children.length;
 }
 
 // Declare a function called renderStatusBadge.
@@ -384,8 +398,23 @@ function updateSkillCount() {
 // (Same as Event Listeners lesson)
 
 function renderStatusBadge(status) {
-  // your code here
+  const badge = document.getElementById('status-badge');
+  badge.classList.remove('active', 'away', 'offline')
+
+  if (status === 'active') {
+    badge.textContent = '🟢 Active'
+    badge.className.add('active')
+  } else if (status === 'away') {
+    badge.textContent = '🟡 Away';
+    badge.className.add('away')
+  } else {
+    badge.textContent = '🔴 Offline'
+    badge.className.add('offline')
+  }
 }
+
+// 🟡 Away
+// 🔴 Offline
 
 // ----------------------------------------------------------
 // PART 7 — EXISTING EVENT LISTENERS
@@ -413,7 +442,9 @@ function renderStatusBadge(status) {
 //    calls renderStatusBadge.
 
 function handleThemeToggle() {
-  // your code here
+  const isDark = document.body.classList.contains('dark');
+  applyDarkMode(!isDark)
+
 }
 
 function handleSkillSubmit(event) {

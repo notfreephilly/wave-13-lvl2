@@ -70,7 +70,22 @@ const LANG_COLORS = {
 //   3. return the div
 
 function createProfileCard(user) {
-  // your code here
+  const displayName = user.name || user.login;
+  const bio = user.bio || "No bio yet — portfolios need one!";
+
+  const card = document.createElement("div");
+  card.innerHTML = `       
+    <img src="${user.avatar_url}" alt="${displayName}" />
+    <h3>${displayName}</h3>
+    <p class="login">${user.login}</p>
+    <p class="bio">${bio}</p>
+    <p class="stats">
+    <span class="counter">${user.followers}</span> followers ·
+    <span class="counter">${user.following}</span> following ·
+    <span class="counter">${user.public_repos}</span> repos
+    </p>`;
+
+  return card;
 }
 
 // TASK 2 — createRepoRow (component function)
@@ -109,7 +124,34 @@ function createProfileCard(user) {
 //   7. return the li
 
 function createRepoRow(repo) {
-  // your code here
+  const language = repo.language || "Unknown";
+  const dotColor = LANG_COLORS[language] || "#a3a3a3";
+  const updated = new Date(repo.updated_at).toLocaleDateString();
+  const description = repo.description || "No description";
+  let badges = "";
+  if (!repo.description) {
+    badges += `<span class="warn-badge">no description</span>`
+  }
+  if (!repo.homepage) {
+    badges += `<span class="warn-badge">no live link</span>`
+  }
+  const listItem = document.createElement("li");
+  listItem.className = "repo-row";
+  listItem.innerHTML = `
+        <div class="repo-top">
+        <span class="repo-name">${repo.name}</span>
+          ${badges}
+        </div>
+        <p class="desc">${description}</p>
+        <div class="meta">
+          <span>
+            <span class="lang-dot" style="background:${dotColor}"></span>${language}
+          </span>
+          <span>Updated ${updated}</span>
+        </div>
+      `
+
+  return listItem;
 }
 
 // TASK 3 — renderReport (the "checks" box)
@@ -145,7 +187,30 @@ function createRepoRow(repo) {
 //      `
 
 function renderReport(repos) {
-  // your code here
+  const missingDesc = repos.filter((repo) => !repo.description).length;
+  const missingLink = repos.filter((repo) => !repo.homepage).length;
+  const hasEnoughRepos = repos.length >= 3;
+  const allDescribed = missingDesc === 0;
+  const allDeployed = missingLink === 0;
+  const isReady = hasEnoughRepos && allDescribed && allDeployed;
+
+  const report = document.getElementById("portfolio-report");
+  report.innerHTML = `
+          <div class="report">
+         <h3>Portfolio checks</h3>
+         <p class="check-item ${hasEnoughRepos ? "pass" : "fail"}">
+           ${hasEnoughRepos ? "✓" : "✗"} At least 3 public repos (${repos.length})
+         </p>
+         <p class="check-item ${allDescribed ? "pass" : "fail"}">
+           ${allDescribed ? "✓" : "✗"} Every repo has a description (${missingDesc} missing)
+          </p>
+          <p class="check-item ${allDeployed ? "pass" : "fail"}">
+            ${allDeployed ? "✓" : "✗"} Every repo has a live link (${missingLink} missing)
+          </p>
+          <p class="verdict ${isReady ? "ready" : "not-ready"}">
+           ${isReady ? "✓ All checks passed — portfolio-ready!" : "● Some checks failed — fix the ✗ items and re-run"}</p>
+</div>
+  `;
 }
 
 // TASK 4 — the fetches (profile first, THEN repos)
@@ -186,11 +251,82 @@ function renderReport(repos) {
 // Test: your own username · "torvalds" · "no-such-user-xyz-123"
 
 function fetchRepos(username) {
-  // your code here
+  fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=10`)
+
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error("couldnt load repos");
+      }
+      return response.json();
+    })
+
+    .then((repos) => {
+      renderReport(repos);
+
+      const listEl = document.getElementById("repo-list");
+
+      listEl.innerHTML = "";
+      repos.forEach((repo) => {
+        listEl.appendChild(createRepoRow(repo));
+      });
+    })
+    .catch((error) => {
+      const statusEl = document.getElementById("github-status");
+      statusEl.textContent = `❌ ${error.message}`;
+      statusEl.className = "status error";
+    });
 }
 
 function checkProfile() {
-  // your code here
+  const username = document.getElementById("username-input").value.trim();
+  const statusEl = document.getElementById("github-status");
+  if (!username) {
+    return;
+  }
+
+  statusEl.textContent = "Checking profile...";
+  statusEl.className = "status loading";
+
+  //  Clear #profile-card, #portfolio-report, #repo-list
+  const profileCard = document.querySelector("#profile-card");
+  const portfolioReport = document.querySelector("#portfolio-report");
+  const repoList = document.querySelector("#repo-list");
+
+  profileCard.innerHTML = "";
+  portfolioReport.innerHTML = "";
+  repoList.innerHTML = "";
+
+  //      response.status === 403 → throw new Error("Rate limit hit (60/hour per IP) — wait a bit")
+  //        !response.ok            → throw new Error(`Request failed: ${response.status}`)
+  fetch(`https://api.github.com/users/${username}`)
+    .then((response) => {
+      if (response.status === 404) {
+        throw new Error(`No GitHub user called ${username}`);
+      }
+      if (response.status === 403) {
+        throw new Error("Rate limit hit (60/hour per IP) — wait a bit");
+      }
+      if (!response.ok) {
+        throw new Error(`Request failed: ${response.status}`);
+      }
+
+      return response.json();
+    })
+    //        - status → `✓ Found ${user.login}` / "status success"
+    //        - appendChild createProfileCard(user) into #profile-card
+    //        - fetchRepos(username)   ← second request, only now
+    //     .catch → status: `❌ ${error.message}` / "status error"
+    .then((user) => {
+      statusEl.textContent = `✓ Found ${user.login}`;
+      statusEl.className = "status success";
+
+      profileCard.appendChild(createProfileCard(user));
+      fetchRepos(username);
+    })
+    .catch((error) => {
+      statusEl.textContent = `❌ ${error.message}`;
+      statusEl.className = "status error";
+    });
 }
 
 // TASK 5 — wire up the form
@@ -198,10 +334,13 @@ function checkProfile() {
 // Wire it to #github-form's submit event.
 
 function handleGithubSubmit(event) {
-  // your code here
+  event.preventDefault();
+  checkProfile()
 }
 
 // wire up the form listener here
+document.getElementById('github-form').addEventListener('submit', handleGithubSubmit)
+
 
 // ----------------------------------------------------------
 // ⭐ STRETCH GOAL — the language breakdown
