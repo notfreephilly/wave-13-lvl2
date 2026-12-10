@@ -28,7 +28,7 @@
 
         <div class="intro">
             <h2>Welcome back!</h2>
-            <h3>(sum workouts) tracked so far!</h3>
+            <h3>0 workouts tracked so far!</h3>
         </div>
 
         <div class="dashboard-workouts">
@@ -38,6 +38,9 @@
                     <button id="create-workout-btn"><i class="fa-solid fa-plus"></i></button>
                 </div>
                 <section id="my-workouts">
+                    <div>
+                        <p>Log first workout</p>
+                    </div>
                     <ul id="my-workouts-list">
 
                     </ul>
@@ -95,9 +98,14 @@
                     <label for="filter-select">Filer: </label>
                     <select id="filter-select">
                         <option>--- Select ---</option>
+                        <option value="abs">Abs</option>
+                        <option value="arms">Arms</option>
+                        <option value="back">Back</option>
+                        <option value="calves">Calves</option>
                         <option value="cardio">Cardio</option>
-                        <option value="strength">Strength</option>
-                        <option value="flexibility">Flexibility</option>
+                        <option value="chest">Chest</option>
+                        <option value="legs">Legs</option>
+                        <option value="shoulders">Shoulders</option>
                     </select>
                 </div>
 

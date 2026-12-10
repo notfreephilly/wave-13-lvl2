@@ -34,7 +34,23 @@ const LANG_COLORS = {
 // Copy your working version from the fetch project — unchanged.
 
 function createProfileCard(user) {
-  // your code here (same as fetch version)
+  const displayName = user.name || user.login;
+  const bio = user.bio || "No bio yet — portfolios need one!";
+
+  const card = document.createElement("div");
+  card.innerHTML = `      
+   <img src="${user.avatar_url}" alt="${displayName}" />
+    <h3>${displayName}</h3>
+    <p class="login">${user.login}</p>      
+     <p class="bio">${bio}</p>
+      <p class="stats">
+    <span class="counter">${user.followers}</span> followers ·
+    <span class="counter">${user.following}</span> following ·
+     <span class="counter">${user.public_repos}</span> repos
+       </p>
+      `;
+
+  return card;
 }
 
 // TASK 2 — createRepoRow
@@ -42,7 +58,34 @@ function createProfileCard(user) {
 // (LANG_COLORS dot, updated_at date, the two warn badges.)
 
 function createRepoRow(repo) {
-  // your code here (same as fetch version)
+  const language = repo.language || "Unknown";
+  const dotColor = LANG_COLORS[language] || "#a3a3a3";
+  const updated = new Date(repo.updated_at).toLocaleDateString();
+  const description = repo.description || "No description";
+  let badges = "";
+  if (!repo.description) {
+    badges += `<span class="warn-badge">no description</span>`;
+  }
+  if (!repo.homepage) {
+    badges += `<span class="warn-badge">no live link</span>`;
+  }
+  const li = document.createElement("li");
+  li.className = "repo-row";
+  li.innerHTML = `
+        <div class="repo-top">
+        <span class="repo-name">${repo.name}</span>
+          ${badges}
+        </div>
+        <p class="desc">${description}</p>
+        <div class="meta">
+          <span>
+            <span class="lang-dot" style="background:${dotColor}"></span>${language}
+          </span>
+          <span>Updated ${updated}</span>
+        </div>
+      `;
+
+  return li;
 }
 
 // TASK 3 — renderReport
@@ -50,7 +93,30 @@ function createRepoRow(repo) {
 // (Two .filter counts, three checks, the checks-box verdict.)
 
 function renderReport(repos) {
-  // your code here (same as fetch version)
+  const missingDesc = repos.filter((repo) => !repo.description).length;
+  const missingLink = repos.filter((repo) => !repo.homepage).length;
+  const hasEnoughRepos = repos.length >= 3;
+  const allDescribed = missingDesc === 0;
+  const allDeployed = missingLink === 0;
+  const isReady = hasEnoughRepos && allDescribed && allDeployed;
+
+  const report = document.getElementById("portfolio-report");
+  report.innerHTML = `
+          <div class="report">
+         <h3>Portfolio checks</h3>
+         <p class="check-item ${hasEnoughRepos ? "pass" : "fail"}">
+           ${hasEnoughRepos ? "✓" : "✗"} At least 3 public repos (${repos.length})
+         </p>
+         <p class="check-item ${allDescribed ? "pass" : "fail"}">
+           ${allDescribed ? "✓" : "✗"} Every repo has a description (${missingDesc} missing)
+          </p>
+          <p class="check-item ${allDeployed ? "pass" : "fail"}">
+            ${allDeployed ? "✓" : "✗"} Every repo has a live link (${missingLink} missing)
+          </p>
+          <p class="verdict ${isReady ? "ready" : "not-ready"}">
+           ${isReady ? "✓ All checks passed — portfolio-ready!" : "● Some checks failed — fix the ✗ items and re-run"}</p>
+</div>
+  `;
 }
 
 // TASK 4 — the fetches, rebuilt with async/await
@@ -62,7 +128,7 @@ function renderReport(repos) {
 //        `https://api.github.com/users/${username}/repos?sort=updated&per_page=10`)
 //   2. response.data is the repos array:
 //      renderReport(response.data)
-//      clear #repo-list, forEach → appendChild(createRepoRow(repo))
+//      clear #repo-list, forEach → appendChildcreateRepoR(ow(repo))
 // Catch: #github-status → "❌ Couldn't load repos" / "status error"
 //
 // Then declare an ASYNC function called checkProfile.
@@ -94,20 +160,88 @@ function renderReport(repos) {
 // statements go? Write the answer as a comment.
 
 async function fetchRepos(username) {
-  // your code here
+  try {
+    const response = await axios.get(
+      `https://api.github.com/users/${username}/repos?sort=updated&per_page=10`,
+    );
+
+    renderReport(response.data);
+
+    const listEl = document.getElementById("repo-list");
+    listEl.innerHTML = "";
+    response.data.forEach((repo) => {
+      listEl.appendChild(createRepoRow(repo));
+    });
+  } catch (error) {
+    const githubStatus = document.getElementById("github-status");
+    githubStatus.textContent = "❌ Couldn't load repos";
+    githubStatus.className = "status error";
+  }
 }
 
 async function checkProfile() {
-  // your code here
+  const username = document.getElementById("username-input").value.trim();
+  const statusEl = document.getElementById("github-status");
+
+  if (username === "") {
+    return;
+  }
+
+  try {
+    statusEl.textContent = "Checking Profile..";
+    statusEl.className = "status loading";
+
+    document.getElementById("profile-card").innerHTML = "";
+    document.getElementById("portfolio-report").innerHTML = "";
+    document.getElementById("repo-list").innerHTML = "";
+
+    const response = await axios.get(
+      `https://api.github.com/users/${username}`,
+    );
+    statusEl.textContent = `✓ Found ${response.data.login}`;
+    statusEl.className = "status success";
+
+    const profileCard = document.getElementById("profile-card");
+    profileCard.appendChild(createProfileCard(response.data));
+
+    await fetchRepos(username);
+  } catch (error) {
+    if (error.response && error.response.status === 404) {
+      statusEl.textContent = `❌ No GitHub user called "${username}"`;
+    } else if (error.response && error.response.status === 403) {
+      statusEl.textContent = "❌ Rate limit hit (60/hour per IP) — wait a bit";
+    } else if (error.response) {
+      statusEl.textContent = `❌ Request failed: ${error.response.status}`;
+    } else {
+      statusEl.textContent = `❌ Network error: ${error.message}`;
+    }
+    statusEl.className = "status error";
+  }
 }
+
+// In the catch — the status codes live on error.response now:
+//   error.response && error.response.status === 404 →
+//     `❌ No GitHub user called "${username}"`
+//   error.response && error.response.status === 403 →
+//     "❌ Rate limit hit (60/hour per IP) — wait a bit"
+//   error.response →
+//     `❌ Request failed: ${error.response.status}`
+//   ELSE →
+//     `❌ Network error: ${error.message}`
+//   className "status error"
 
 // TASK 5 — wire up the form (same as fetch — unchanged)
 
 function handleGithubSubmit(event) {
-  // your code here (same as fetch version)
+  event.preventDefault();
+  checkProfile();
 }
 
 // wire up the form listener here
+
+document
+  .getElementById("github-form")
+  .addEventListener("submit", handleGithubSubmit);
 
 // ⭐ STRETCH — the language breakdown, unchanged from fetch.
 // Rendering never noticed the network swap. Count the layers
