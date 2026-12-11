@@ -326,6 +326,159 @@ header h3 {
     border-color: #a7f3d0;
 }
 
+/* ====================
+    CREATE WORKOUT CARD
+    ========================= */
+
+
+.card {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+
+    width: 450px;
+    max-width: 90vw;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 28px;
+
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    animation: card-pop 0.2s ease-out;
+}
+
+.card h2 {
+    margin: 0 0 12px;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.card label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #475569;
+}
+
+.card input,
+.card select,
+.card textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: #1e293b;
+
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+
+.card input:focus,
+.card select:focus,
+.card textarea:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.card textarea {
+    resize: vertical;
+    min-height: 100px;
+    margin-top: 8px;
+}
+
+
+.card-btns {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.card button {
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+/* Save button */
+#create-save {
+    background-color: var(--color-primary);
+    color: #ffffff;
+    border: 1px solid transparent;
+}
+
+#create-save:hover {
+    background-color: var(--color-primary-hover);
+}
+
+/* Cancel button */
+#create-cancel {
+    background-color: #f1f5f9;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+}
+
+#create-cancel:hover {
+    background-color: #e2e8f0;
+}
+
+.hide-card {
+    display: none;
+}
+
+/* Pop up animation */
+@keyframes card-pop {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -48%) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+/* Dim the background */
+body:has(.card)::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-color: rgba(15, 23, 42, 0.4);
+    backdrop-filter: blur(3px);
+    z-index: 999;
+}
+
+body:has(.card) {
+    overflow: hidden;
+}
+
+
+/* #card-select {
+
+} */
+
 
 /* ========================================
    LOGGED WORKOUTS DASHBOARD
