@@ -41,6 +41,8 @@ const loggedDate = document.getElementById('date-list')
 
 
 
+
+
 function createWorkoutCard() {
     const card = document.createElement('div')
     card.classList.add('card')
@@ -122,7 +124,7 @@ function loadMyWorkouts() {
 
 myWorkouts = loadMyWorkouts()
 
-// myWorkouts = loadMyWorkouts()
+
 
 
 
@@ -132,11 +134,14 @@ function render() {
     myWorkouts.forEach((workout) => {
         myWorkoutsList.append(createWorkoutElement(workout))
     })
+
+    totalWorkouts();
 }
 
 
 function deleteWorkout(id) {
     myWorkouts = myWorkouts.filter((workout) => workout.id !== id);
+    saveMyWorkout()
     render();
 }
 
@@ -145,6 +150,48 @@ function saveMyWorkout() {
     const saved = localStorage.setItem("workoutInfo", JSON.stringify(myWorkouts));
     return saved;
 }
+
+
+
+
+
+function startWorkoutCard(workout) {
+    const { id, name, type, duration } = workout;
+
+    const card = document.createElement('div')
+    card.classList.add('card')
+
+    card.innerHTML = `
+    <span id="timer"></span>
+    <h2 id="name"></h2>
+    <h4 id="type"></h4>
+
+    <button id="create-finish">Finish</button>
+    <button id="create-cancel">Cancel</button>
+    </div>
+    `
+    const cancelBtn = card.querySelector('#create-cancel')
+
+    card.querySelector('#timer').textContent = duration;
+    card.querySelector('#name').textContent = name;
+    card.querySelector('#type').textContent = type;
+
+    // Finish workout button
+    // Needs to:
+    // push workout title, type, duration, and date into respective arrays
+    // save, render, remove card - then populate in logged workouts
+
+
+
+    // Cancel workout button
+    cancelBtn.addEventListener('click', () => {
+        card.remove();
+    })
+
+
+    return card;
+}
+
 
 
 function createWorkoutElement(workout) {
@@ -157,8 +204,23 @@ function createWorkoutElement(workout) {
     deleteBtn.innerHTML = `<i class="fa-solid fa-trash"></i>`
     deleteBtn.addEventListener('click', () => deleteWorkout(id))
 
+    const startBtn = document.createElement('button')
+    startBtn.innerHTML = `<i class="fa-solid fa-play"></i>`
+    startBtn.addEventListener('click', () => {
+        const card = startWorkoutCard(workout);
+        document.body.appendChild(card);
+    })
+
+    item.append(startBtn)
     item.append(deleteBtn);
     return item;
+}
+
+
+// Tracking total workouts function
+function totalWorkouts() {
+    const len = myWorkouts.length;
+    document.querySelector('#workout-total').textContent = len + ' workouts tracked so far!'
 }
 
 render()
