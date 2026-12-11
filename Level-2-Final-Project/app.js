@@ -1,6 +1,6 @@
 console.log(('app is running'));
 
-
+let myWorkouts = []
 // MY WORKOUTS SECTION VARIABLES
 // Button element
 const createWorkoutBtn = document.getElementById('create-workout-btn');
@@ -77,18 +77,24 @@ function createWorkoutCard() {
 
 
     // Save created workout
-    saveBtn.addEventListener('click', () => {
+    saveBtn.addEventListener('click', (event) => {
+
+        event.preventDefault();
         const workoutInfo = {
+            id: Date.now(),
             name: card.querySelector('#card-title').value.trim(),
             type: card.querySelector('#card-select').value,
-            duration: card.querySelector('#card-duration').value,
+            duration: Number(card.querySelector('#card-duration').value),
             notes: card.querySelector('#card-notes').value
         };
 
-        // save to local storage
-        localStorage.setItem("workoutInfo", JSON.stringify(workoutInfo));
-        card.remove()
 
+        myWorkouts.push(workoutInfo);
+        // save to local storage
+        saveMyWorkout()
+        render();
+
+        card.remove();
     })
 
 
@@ -97,30 +103,65 @@ function createWorkoutCard() {
         card.remove()
     })
 
+
     return card;
 
 }
 
 
-function loadWorkouts() {
-    const savedWorkouts = localStorage.getItem('workoutInfo')
+function loadMyWorkouts() {
+    const saved = localStorage.getItem('workoutInfo');
 
-    if (!savedWorkouts) {
-        return;
+    if (saved === null) {
+        return [];
     }
 
-    const workoutInfo = JSON.parse(savedWorkouts)
+    const parsedWorkouts = JSON.parse(saved);
+    return parsedWorkouts;
+}
+
+myWorkouts = loadMyWorkouts()
+
+// myWorkouts = loadMyWorkouts()
 
 
+
+function render() {
+    myWorkoutsList.textContent = ""
+
+    myWorkouts.forEach((workout) => {
+        myWorkoutsList.append(createWorkoutElement(workout))
+    })
 }
 
 
-function addWorkoutToPage(workout) {
-    // code
+function deleteWorkout(id) {
+    myWorkouts = myWorkouts.filter((workout) => workout.id !== id);
+    render();
 }
 
 
+function saveMyWorkout() {
+    const saved = localStorage.setItem("workoutInfo", JSON.stringify(myWorkouts));
+    return saved;
+}
 
+
+function createWorkoutElement(workout) {
+    const { id, name, type, duration } = workout;
+
+    const item = document.createElement('li')
+    item.textContent = name;
+
+    const deleteBtn = document.createElement('button')
+    deleteBtn.innerHTML = `<i class="fa-solid fa-trash"></i>`
+    deleteBtn.addEventListener('click', () => deleteWorkout(id))
+
+    item.append(deleteBtn);
+    return item;
+}
+
+render()
 
 
 // Triggers create workout card pop up
