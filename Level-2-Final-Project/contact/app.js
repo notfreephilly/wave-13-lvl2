@@ -12,9 +12,14 @@ function addMessage() {
     const phone = Number(document.getElementById('phone').value)
     const message = document.getElementById('message').value.trim()
 
+    // Validate contact form before pushing to contactMsg array
+    const errors = checkMessage(firstName, lastName, email, phone, message)
+    if (errors.length > 0) {
+        return errors;
+    }
+
 
     contactMsg.push({
-        date: Date.now(),
         fname: firstName,
         lname: lastName,
         email,
@@ -33,7 +38,7 @@ function checkMessage(fname, lname, email, phone, message) {
     if (message.length < 50) {
         errorMsg.push("Message must be 50 or more characters")
     }
-    if (!email.contains('@') || !email.contains('.')) {
+    if (!email.includes('@') || !email.includes('.')) {
         errorMsg.push("Must use @ or . when typing email")
     }
 
@@ -52,7 +57,7 @@ function saveMessage(contactData, errorMsg, event) {
 
     localStorage.setItem("contactData", JSON.stringify(contactData));
     alert("Message delivered!");
-    event.target.reset()
+    event.target.reset() // reset the form after save
 }
 
 function loadMessage() {
@@ -60,11 +65,16 @@ function loadMessage() {
     if (parsedData !== null) {
         contactMsg = parsedData;
     }
+
+    return parsedData;
 }
+
+contactMsg = loadMessage()
 
 
 form.addEventListener('submit', (event) => {
     event.preventDefault();
-    const errorMsg = addMessage();
-    saveMessage(contactMsg, errorMsg, event)
+    const msg = addMessage();
+    console.log(msg);
+    saveMessage(contactMsg, msg, event)
 })
