@@ -22,20 +22,11 @@ const suggestedList = document.getElementById('suggested-exercises-list')
 
 
 // LOGGED WORKOUTS SECTION VARIABLES
+
+let loggedWorkouts = []
 // Filter select dropdown
 const filterSelect = document.getElementById('filter-select')
-// Title list
-let titleList = []
-const loggedTitle = document.getElementById('title-list')
-// Type list
-let typeList = []
-const loggedType = document.getElementById('type-list')
-// Duration list
-let durationList = []
-const loggedDuration = document.getElementById('duration-list')
-// Date list
-let dateList = []
-const loggedDate = document.getElementById('date-list')
+const loggedWorkoutList = document.getElementById('logged-workouts-list')
 
 
 
@@ -63,7 +54,7 @@ function createWorkoutCard() {
     <option value="legs">Legs</option>
     <option value="shoulders">Shoulders</option>
     </select>
-    <label for="card-duration">Duration:</label>
+    <label for="card-duration">Duration: (minutes)</label>
     <input type="number" id="card-duration" min="0" max="180">
     <textarea id="card-notes" placeholder="Type here" rows="5" cols="75"></textarea>
     <div class="card-btns">
@@ -111,6 +102,9 @@ function createWorkoutCard() {
 }
 
 
+
+
+
 function loadMyWorkouts() {
     const saved = localStorage.getItem('workoutInfo');
 
@@ -126,6 +120,19 @@ myWorkouts = loadMyWorkouts()
 
 
 
+function loadLoggedWorkouts() {
+    const saved = localStorage.getItem('loggedWorkouts');
+
+    if (saved === null) {
+        return [];
+    }
+
+    const parseLoggedWorkouts = JSON.parse(saved);
+    return parseLoggedWorkouts;
+}
+
+loggedWorkouts = loadLoggedWorkouts()
+
 
 
 function render() {
@@ -136,6 +143,15 @@ function render() {
     })
 
     totalWorkouts();
+}
+
+
+// Render logged workouts
+function renderLogged() {
+    loggedWorkoutList.textContent = ""
+    loggedWorkouts.forEach((workout) => {
+        loggedWorkoutList.append(createLoggedElement(workout))
+    })
 }
 
 
@@ -151,40 +167,129 @@ function saveMyWorkout() {
     return saved;
 }
 
+function saveFinishedWorkout() {
+    const saved = localStorage.setItem("loggedWorkouts", JSON.stringify(loggedWorkouts));
+    return saved;
+}
+
 
 
 
 
 function startWorkoutCard(workout) {
-    const { id, name, type, duration } = workout;
-
+    const { id, name, type, duration, notes } = workout;
     const card = document.createElement('div')
     card.classList.add('card')
 
     card.innerHTML = `
-    <span id="timer"></span>
     <h2 id="name"></h2>
+
+
+    <span>Time:</span>
+    <span id="time-display"></span>
+    <button id="start-time"></button>
+
+
+    <h3>Category</h3>
     <h4 id="type"></h4>
+
+    <h3>Workout details:</h3>
+    <p id="notes"></p>
 
     <button id="create-finish">Finish</button>
     <button id="create-cancel">Cancel</button>
     </div>
     `
-    const cancelBtn = card.querySelector('#create-cancel')
 
-    card.querySelector('#timer').textContent = duration;
+    const cancelBtn = card.querySelector('#create-cancel')
+    const finishBtn = card.querySelector('#create-finish')
+    const startBtn = card.querySelector('#start-time')
+    const timeDisplay = card.querySelector('#time-display');
+
     card.querySelector('#name').textContent = name;
     card.querySelector('#type').textContent = type;
+    card.querySelector('#notes').textContent = notes
+
+    startBtn.innerHTML = `<i class="fa-solid fa-play"></i>`
+    timeDisplay.textContent = "00:00"
+
+
+    // Timer variables
+    const target = duration * 60; // time in minutes
+    let elapsed = 0;
+    let timer;
+    let isRunning = false;
+
+    // Format elapsed time
+    function formatTime(seconds) {
+        const m = String(Math.floor(seconds / 60)).padStart(2, "0")
+        const s = String(seconds % 60).padStart(2, "0");
+
+        return `${m}:${s}`;
+    }
+
+    // pause or stop timer
+    function stopTimer() {
+        clearInterval(timer);
+        isRunning = false;
+
+        startBtn.innerHTML = `<i class="fa-solid fa-play"></i>`
+    }
+
+
+    // start or pause workout
+    startBtn.addEventListener('click', () => {
+        if (isRunning) {
+            stopTimer();
+            return;
+        }
+
+        if (isNaN(target) || target <= 0 || elapsed >= target) {
+            return;
+        }
+
+        isRunning = true;
+        startBtn.innerHTML = `<i class="fa-solid fa-pause"></i>`
+
+        timer = setInterval(() => {
+            elapsed++;
+
+            timeDisplay.textContent = formatTime(elapsed)
+
+            if (elapsed >= target) {
+                stopTimer()
+            }
+        }, 1000);
+    })
+
 
     // Finish workout button
     // Needs to:
-    // push workout title, type, duration, and date into respective arrays
     // save, render, remove card - then populate in logged workouts
+    finishBtn.addEventListener('click', (event) => {
+        event.preventDefault();
 
+        stopTimer();
+
+        const finishedWorkout = {
+            id: Date.now(),
+            name,
+            type,
+            duration: elapsed,
+            date: new Intl.DateTimeFormat('en-US', { dateStyle: 'long' }).format(new Date())
+        }
+
+
+        loggedWorkouts.push(finishedWorkout);
+        saveFinishedWorkout()
+        renderLogged();
+        card.remove();
+    })
 
 
     // Cancel workout button
     cancelBtn.addEventListener('click', () => {
+        stopTimer();
         card.remove();
     })
 
@@ -216,14 +321,37 @@ function createWorkoutElement(workout) {
     return item;
 }
 
+function createLoggedElement(workout) {
+    const { name, type, duration, date } = workout;
+    const item = document.createElement('li')
+    item.classList.add('logged-workout-item')
+
+    const minutes = Math.floor(duration / 60);
+    const seconds = duration % 60;
+
+    const values = [
+        name,
+        type,
+        `${minutes}m ${seconds}s`,
+        date
+    ]
+
+    values.forEach((value) => {
+        const span = document.createElement('span');
+        span.textContent = value;
+        item.appendChild(span)
+    })
+    return item;
+
+}
+
 
 // Tracking total workouts function
 function totalWorkouts() {
-    const len = myWorkouts.length;
-    document.querySelector('#workout-total').textContent = len + ' workouts tracked so far!'
+    const len = loggedWorkouts.length;
+    document.querySelector('#workout-total').textContent = len + ' workouts logged so far!'
 }
 
-render()
 
 
 // Triggers create workout card pop up
@@ -231,3 +359,8 @@ createWorkoutBtn.addEventListener('click', () => {
     const card = createWorkoutCard();
     document.body.appendChild(card);
 })
+
+
+
+render()
+renderLogged()

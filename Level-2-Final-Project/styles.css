@@ -503,134 +503,92 @@ body:has(.card) {
     font-size: 1.25rem;
 }
 
-.logged-workouts {
-    display: grid;
-    grid-template-columns:
-        minmax(160px, 2fr) minmax(110px, 1fr) minmax(100px, 1fr) minmax(120px, 1fr);
+/* section heading/filter */
+.logged-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
 
-    align-items: start;
-    row-gap: 16px;
+/* workout list container */
+.logged-workouts {
+    display: flex;
+    flex-direction: column;
     overflow-x: auto;
     padding-bottom: 8px;
 }
 
 
-/* ========================================
-   LOGGED WORKOUT COLUMNS
-======================================== */
+/* shared column layout */
+.logged-workouts-header,
+.logged-workout-item {
+    display: grid;
+    grid-template-columns:
+        minmax(160px, 2fr) minmax(110px, 1fr) minmax(100px, 1fr) minmax(120px, 1fr);
 
-.title-container,
-.type-container,
-.duration-container,
-.date-container {
-    grid-row: 2;
-    min-width: 0;
-}
-
-.title-container {
-    grid-column: 1;
-}
-
-.type-container {
-    grid-column: 2;
-}
-
-.duration-container {
-    grid-column: 3;
-}
-
-.date-container {
-    grid-column: 4;
-}
-
-.logged-workouts h4 {
-    display: flex;
     align-items: center;
-    min-height: 44px;
-    padding: 12px 16px;
+    gap: 16px;
+    padding: 16px;
+    min-width: 570px;
+    box-sizing: border-box;
+}
 
-    background-color: var(--color-surface-secondary);
+/* Column headings */
+.logged-workouts-header {
     border-bottom: 1px solid var(--color-border);
+}
 
-    font-size: 0.75rem;
+.logged-workouts-header h4 {
+    margin: 0;
+    font-size: 0.9rem;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.6px;
-    color: var(--color-text-secondary);
 }
 
-.title-container h4 {
-    border-top-left-radius: var(--radius-sm);
+/* populated list */
+#logged-workouts-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
 }
 
-.date-container h4 {
-    border-top-right-radius: var(--radius-sm);
-}
-
-.logged-workouts ul li {
-    display: flex;
-    align-items: center;
-
-    height: 56px;
-    padding: 12px 16px;
+/* individual workout row */
+.logged-workout-item {
     border-bottom: 1px solid var(--color-border);
+    font-size: 0.9rem;
+}
 
-    font-size: 0.875rem;
-    color: var(--color-text-secondary);
-
-    overflow: hidden;
+.logged-workout-item span {
     overflow-wrap: anywhere;
 }
 
-#title-list li {
-    font-weight: 500;
-    color: var(--color-text);
+.logged-workout-item span:first-child {
+    font-weight: 600;
 }
 
+.logged-workout-item span:nth-child(2) {
+    text-transform: capitalize;
+}
 
-/* ========================================
-   FILTER
-======================================== */
-
+/* Filter */
 .filter-group {
-    grid-column: 1 / -1;
-    grid-row: 1;
-    justify-self: end;
-
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
-.filter-group label {
-    font-size: 0.85rem;
-    font-weight: 500;
-    color: var(--color-text-secondary);
-}
-
 .filter-group select {
-    min-width: 150px;
-    padding: 10px 14px;
-
+    padding: 8px 12px;
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-sm);
-
-    color: var(--color-text);
-    font-size: 0.85rem;
+    border-radius: 8px;
+    font-family: inherit;
+    color: inherit;
     cursor: pointer;
-
-    transition: border-color var(--transition);
 }
 
-.filter-group select:hover {
-    border-color: var(--color-primary);
-}
-
-
-/* ========================================
-   TABLET RESPONSIVENESS
-======================================== */
+/* Tablet responsiveness */
 
 @media (max-width: 768px) {
     .container-main {

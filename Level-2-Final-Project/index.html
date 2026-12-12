@@ -57,44 +57,13 @@
         </div>
 
         <div class="dashboard-logged">
-            <div>
+            <div class="logged-header">
                 <h2>Logged Workouts</h2>
-            </div>
-
-
-            <div class="logged-workouts">
-                <div class="title-container">
-                    <h4>Title</h4>
-                    <ul id="title-list">
-                    </ul>
-                </div>
-
-                <div class="type-container">
-                    <h4>Type</h4>
-                    <ul id="type-list">
-
-                    </ul>
-                </div>
-
-                <div class="duration-container">
-                    <h4>Duration</h4>
-                    <ul id="duration-list">
-
-                    </ul>
-                </div>
-
-                <div class="date-container">
-                    <h4>Date</h4>
-                    <ul id="date-list">
-
-                    </ul>
-
-                </div>
 
                 <div class="filter-group">
-                    <label for="filter-select">Filer: </label>
+                    <label for="filter-select">Filter:</label>
                     <select id="filter-select">
-                        <option>--- Select ---</option>
+                        <option value="">--- Select ---</option>
                         <option value="abs">Abs</option>
                         <option value="arms">Arms</option>
                         <option value="back">Back</option>
@@ -105,7 +74,19 @@
                         <option value="shoulders">Shoulders</option>
                     </select>
                 </div>
+            </div>
 
+            <div class="logged-workouts">
+                <div class="logged-workouts-header">
+                    <h4>Title</h4>
+                    <h4>Type</h4>
+                    <h4>Duration</h4>
+                    <h4>Date</h4>
+                </div>
+
+                <ul id="logged-workouts-list">
+
+                </ul>
             </div>
         </div>
 
