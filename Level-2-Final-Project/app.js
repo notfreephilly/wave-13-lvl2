@@ -376,10 +376,8 @@ createWorkoutBtn.addEventListener('click', () => {
     document.body.appendChild(card);
 })
 
-// Filter logged workouts
-filterSelect.addEventListener('change', (event) => {
-
-})
+// Filter logged workouts listener
+filterSelect.addEventListener('change', renderLogged)
 
 
 
