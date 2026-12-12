@@ -27,6 +27,8 @@ function addMessage() {
         phone,
         message
     });
+
+    return errors;
 }
 
 
@@ -36,15 +38,15 @@ function checkMessage(fname, lname, email, phone, message) {
     if (fname === "" || lname === "") {
         errorMsg.push("Enter your name")
     }
-    if (message.length < 50) {
-        errorMsg.push("Message must be 50 or more characters")
+    if (message.length < 10) {
+        errorMsg.push("Message must be 10 or more characters")
     }
     if (!email.includes('@') || !email.includes('.')) {
         errorMsg.push("Missiing '@` or '.'")
     }
-
-    // Needs fix
-    if (isNaN(phone) === false) {
+    // check if there is a value in the input
+    // regex expression checks if there are no number digits
+    if (phone !== "" && !/^\d+$/.test(phone)) {  // .test() returns a boolean depending if the strings match or not
         errorMsg.push("Use number digits only")
     }
 
@@ -54,7 +56,7 @@ function checkMessage(fname, lname, email, phone, message) {
 
 function saveMessage(contactData, errorMsg, event) {
     if (errorMsg.length > 0) {
-        alert(errorMsg.join('\n')) // display error message before save
+        alert(errorMsg.join('\n')) // prevent save and display error message before save
         return;
     }
 
