@@ -1,6 +1,6 @@
-/* 
+/* ========================================
    CSS VARIABLES
- */
+======================================== */
 
 :root {
     --color-primary: #059669;
@@ -15,6 +15,12 @@
     --color-text-secondary: #64748b;
     --color-border: #e2e8f0;
 
+    --color-error: #b91c1c;
+    --color-error-light: #fef2f2;
+
+    --color-warning: #92400e;
+    --color-warning-light: #fffbeb;
+
     --radius-sm: 8px;
     --radius-md: 12px;
     --radius-lg: 16px;
@@ -25,9 +31,9 @@
 }
 
 
-/* 
+/* ========================================
    CSS RESET
- */
+======================================== */
 
 * {
     box-sizing: border-box;
@@ -97,21 +103,34 @@ a {
     text-decoration: none;
 }
 
-a:focus-visible {
+button,
+select {
+    cursor: pointer;
+}
+
+a:focus-visible,
+button:focus-visible,
+select:focus-visible {
     outline: 3px solid var(--color-primary);
     outline-offset: 4px;
 }
 
+/* Preserve hidden API status elements */
 
-/* 
+[hidden] {
+    display: none !important;
+}
+
+
+/* ========================================
    HEADER + NAVIGATION
- */
+======================================== */
 
 header {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 20px;
+    gap: 8px;
 
     padding: 24px 16px 20px;
 
@@ -120,21 +139,22 @@ header {
 }
 
 header h1 {
-    font-size: 3rem;
+    font-size: 2rem;
     font-weight: 800;
     letter-spacing: -1.5px;
     color: var(--color-primary);
 }
 
 header h3 {
-    font-size: 1.8rem;
-    letter-spacing: -1.5px;
-    font-style: italic;
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--color-text-secondary);
 }
 
 .nav-container {
     width: 100%;
     max-width: 420px;
+    margin-top: 12px;
 }
 
 .nav-container ul {
@@ -172,18 +192,460 @@ header h3 {
 }
 
 
-/* 
+/* ========================================
+   MAIN LIBRARY LAYOUT
+======================================== */
+
+.library-container {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+
+    width: 100%;
+    max-width: 1200px;
+
+    margin: 0 auto;
+    padding: 40px 24px 64px;
+}
+
+
+/* ========================================
+   LIBRARY INTRODUCTION
+======================================== */
+
+.library-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    padding: 8px 0;
+}
+
+.library-intro h2 {
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.library-intro p {
+    font-size: 1rem;
+    color: var(--color-text-secondary);
+}
+
+
+/* ========================================
+   EXERCISE CONTAINER
+======================================== */
+
+.exercise-container {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    width: 100%;
+    min-width: 0;
+    padding: 24px;
+
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+}
+
+
+/* ========================================
+   LIBRARY CONTROLS
+======================================== */
+
+.library-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+
+/* ========================================
+   FILTER GROUP
+======================================== */
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.filter-group label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--color-text);
+}
+
+#filter-select {
+    min-width: 180px;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 10px 14px;
+
+    background-color: var(--color-surface-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+
+    font-size: 0.9rem;
+    color: var(--color-text);
+
+    transition: background-color var(--transition),
+        border-color var(--transition),
+        box-shadow var(--transition);
+}
+
+#filter-select:hover {
+    border-color: #94a3b8;
+}
+
+#filter-select:focus {
+    outline: none;
+
+    background-color: var(--color-surface);
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+}
+
+
+/* ========================================
+   EXERCISE COUNT
+======================================== */
+
+#exercise-count {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+}
+
+#exercise-count:empty {
+    display: none;
+}
+
+
+/* ========================================
+   API STATUS HANDLING
+======================================== */
+
+.api-status {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Remove unnecessary space when all messages are hidden */
+
+.api-status:not(:has(p:not([hidden]))) {
+    display: none;
+}
+
+.api-status p {
+    width: 100%;
+    padding: 14px 16px;
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-align: center;
+}
+
+
+/* Loading message */
+
+#loading-message {
+    background-color: var(--color-primary-light);
+    border-color: #a7f3d0;
+    color: var(--color-primary-hover);
+}
+
+
+/* Error message */
+
+#error-message {
+    background-color: var(--color-error-light);
+    border-color: #fecaca;
+    color: var(--color-error);
+}
+
+
+/* Empty results message */
+
+#empty-message {
+    background-color: var(--color-warning-light);
+    border-color: #fde68a;
+    color: var(--color-warning);
+}
+
+
+/* ========================================
+   SCROLLABLE EXERCISE LIST
+======================================== */
+
+.exercise-list-container {
+    width: 100%;
+    height: clamp(300px, 55vh, 600px);
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+}
+
+
+/* Custom scrollbar */
+
+.exercise-list-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.exercise-list-container::-webkit-scrollbar-track {
+    background-color: transparent;
+}
+
+.exercise-list-container::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1;
+    border-radius: 10px;
+}
+
+.exercise-list-container::-webkit-scrollbar-thumb:hover {
+    background-color: #94a3b8;
+}
+
+
+/* ========================================
+   DYNAMIC EXERCISE LIST ITEMS
+======================================== */
+
+#exercise-list {
+    display: flex;
+    flex-direction: column;
+}
+
+#exercise-list>li {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+
+    min-height: 64px;
+    padding: 16px 20px;
+
+    border-bottom: 1px solid var(--color-border);
+
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--color-text);
+
+    overflow-wrap: anywhere;
+
+    transition: background-color var(--transition);
+}
+
+
+/* Alternating row colors */
+
+#exercise-list>li:nth-child(even) {
+    background-color: var(--color-surface-secondary);
+}
+
+#exercise-list>li:hover {
+    background-color: var(--color-primary-light);
+}
+
+#exercise-list>li:last-child {
+    border-bottom: none;
+}
+
+
+/* ========================================
+   DYNAMIC EXERCISE CONTENT
+======================================== */
+
+/* Styles headings if added to exercise items */
+
+#exercise-list li h3,
+#exercise-list li h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+/* Styles descriptions if added to exercise items */
+
+#exercise-list li p {
+    font-size: 0.85rem;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+}
+
+/* Styles exercise images if provided by the API */
+
+#exercise-list li img {
+    width: 100%;
+    max-width: 240px;
+    height: auto;
+
+    margin-top: 8px;
+    border-radius: var(--radius-sm);
+}
+
+
+/* ========================================
+   PAGINATION
+======================================== */
+
+.pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+
+    width: 100%;
+}
+
+.pagination button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    min-width: 110px;
+    min-height: 44px;
+    padding: 10px 16px;
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+
+    font-size: 0.85rem;
+    font-weight: 500;
+
+    transition: background-color var(--transition),
+        border-color var(--transition),
+        color var(--transition),
+        transform var(--transition);
+}
+
+.pagination button i {
+    font-size: 0.75rem;
+}
+
+
+/* Previous page button */
+
+#prev-page {
+    background-color: var(--color-surface);
+    border-color: var(--color-border);
+    color: var(--color-text);
+}
+
+#prev-page:hover:not(:disabled) {
+    background-color: var(--color-primary-light);
+    border-color: var(--color-primary);
+    color: var(--color-primary-hover);
+}
+
+
+/* Next page button */
+
+#next-page {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
+}
+
+#next-page:hover:not(:disabled) {
+    background-color: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+}
+
+
+/* Button interaction */
+
+.pagination button:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+
+/* Disabled pagination buttons */
+
+#prev-page:disabled,
+#next-page:disabled {
+    background-color: var(--color-surface-secondary);
+    border-color: var(--color-border);
+    color: #94a3b8;
+
+    cursor: not-allowed;
+}
+
+
+/* ========================================
+   PAGE INFORMATION
+======================================== */
+
+#page-info {
+    font-size: 0.85rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    color: var(--color-text-secondary);
+}
+
+
+/* ========================================
+   TABLET RESPONSIVENESS
+======================================== */
+
+@media (max-width: 768px) {
+    .library-container {
+        padding: 28px 20px 48px;
+        gap: 20px;
+    }
+
+    .exercise-container {
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .exercise-list-container {
+        height: clamp(300px, 50vh, 500px);
+    }
+}
+
+
+/* ========================================
    MOBILE RESPONSIVENESS
- */
+======================================== */
 
 @media (max-width: 600px) {
     header {
         padding: 20px 12px 16px;
-        gap: 12px;
+        gap: 6px;
     }
 
     header h1 {
         font-size: 1.75rem;
+    }
+
+    header h3 {
+        font-size: 0.85rem;
+    }
+
+    .nav-container {
+        margin-top: 8px;
     }
 
     .nav-container ul {
@@ -194,15 +656,117 @@ header h3 {
         padding: 10px 14px;
         font-size: 0.85rem;
     }
+
+    .library-container {
+        padding: 24px 16px 40px;
+        gap: 20px;
+    }
+
+    .library-intro p {
+        font-size: 0.9rem;
+    }
+
+    .exercise-container {
+        padding: 16px;
+        gap: 16px;
+    }
+
+    .library-controls {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .filter-group {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    #filter-select {
+        width: 100%;
+        min-width: 0;
+        font-size: 16px;
+    }
+
+    #exercise-count {
+        font-size: 0.8rem;
+    }
+
+    .exercise-list-container {
+        height: clamp(280px, 50vh, 450px);
+    }
+
+    #exercise-list>li {
+        padding: 14px 16px;
+        min-height: 60px;
+        font-size: 0.9rem;
+    }
+
+    .api-status p {
+        padding: 12px 14px;
+        font-size: 0.85rem;
+    }
+
+    .pagination {
+        gap: 8px;
+    }
+
+    .pagination button {
+        flex: 1;
+        min-width: 0;
+        padding: 10px 8px;
+        font-size: 0.8rem;
+    }
+
+    #page-info {
+        flex-shrink: 0;
+        font-size: 0.8rem;
+    }
 }
 
 
-/* 
+/* ========================================
+   SMALL MOBILE DEVICES
+======================================== */
+
+@media (max-width: 360px) {
+    .library-container {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .exercise-container {
+        padding: 12px;
+    }
+
+    .nav-container a {
+        padding: 10px;
+    }
+
+    .pagination button {
+        gap: 4px;
+    }
+
+    .pagination {
+        flex-wrap: wrap;
+    }
+
+    #page-info {
+        overflow-wrap: anywhere;
+    }
+}
+
+
+/* ========================================
    REDUCED MOTION ACCESSIBILITY
- */
+======================================== */
 
 @media (prefers-reduced-motion: reduce) {
-    * {
+
+    *,
+    *::before,
+    *::after {
         transition: none !important;
         animation: none !important;
     }

@@ -16,26 +16,91 @@
         <nav class="nav-container">
             <ul>
                 <li><a href="/Level-2-Final-Project/index.html">Dashboard</a></li>
-                <li><a href="/Level-2-Final-Project/library/library.html">Library</a></li>
+                <li><a href="/Level-2-Final-Project/library/library.html">Discover</a></li>
                 <li><a href="/Level-2-Final-Project/contact/contact.html">Contact</a></li>
             </ul>
         </nav>
     </header>
 
-    <!-- API sections for status code handling -->
-    <div></div>
+    <main class="library-container">
 
-    <div></div>
+        <!-- Library heading -->
+        <section class="library-intro">
+            <h2>Exercise Library</h2>
+            <p>Discover exercises to incorporate into your workouts.</p>
+        </section>
 
-    <div> </div>
+        <section class="exercise-container">
 
-    <!-- Exercise list -->
-    <div class="container">
-        <ul id="exercise-list">
+            <!-- Filtering controls -->
+            <div class="library-controls">
 
-        </ul>
+                <div class="filter-group">
+                    <label for="filter-select">Workout Type:</label>
 
-    </div>
+                    <select id="filter-select">
+                        <option value="">All Exercises</option>
+                        <option value="abs">Abs</option>
+                        <option value="arms">Arms</option>
+                        <option value="back">Back</option>
+                        <option value="calves">Calves</option>
+                        <option value="cardio">Cardio</option>
+                        <option value="chest">Chest</option>
+                        <option value="legs">Legs</option>
+                        <option value="shoulders">Shoulders</option>
+                    </select>
+                </div>
+
+                <span id="exercise-count"></span>
+
+            </div>
+
+            <!-- API status handling -->
+            <div class="api-status" aria-live="polite">
+
+                <p id="loading-message" hidden>
+                    Loading exercises...
+                </p>
+
+                <p id="error-message" hidden>
+                    Unable to retrieve exercises.
+                </p>
+
+                <p id="empty-message" hidden>
+                    No exercises found.
+                </p>
+
+            </div>
+
+            <!-- Scrollable exercise list -->
+            <div class="exercise-list-container">
+
+                <ul id="exercise-list">
+
+                </ul>
+
+            </div>
+
+            <!-- Pagination controls -->
+            <nav class="pagination" aria-label="Exercise pagination">
+
+                <button id="prev-page" disabled>
+                    <i class="fa-solid fa-chevron-left"></i>
+                    Previous
+                </button>
+
+                <span id="page-info">Page 1</span>
+
+                <button id="next-page" disabled>
+                    Next
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+
+            </nav>
+
+        </section>
+
+    </main>
 
 
 
