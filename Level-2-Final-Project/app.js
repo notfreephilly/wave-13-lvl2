@@ -149,7 +149,9 @@ function render() {
 // Render logged workouts
 function renderLogged() {
     loggedWorkoutList.textContent = ""
-    loggedWorkouts.forEach((workout) => {
+
+    const filteredWorkouts = filterLoggedType()
+    filteredWorkouts.forEach((workout) => {
         loggedWorkoutList.append(createLoggedElement(workout))
     })
 }
@@ -172,6 +174,20 @@ function saveFinishedWorkout() {
     return saved;
 }
 
+function filterLoggedType() {
+    const selected = filterSelect.value; // get value for selected option
+    const filteredType = loggedWorkouts.filter((workout) => {
+        return workout.type === selected;
+    })
+
+
+    // return all log workouts if no option is selected
+    if (selected === "") {
+        return loggedWorkouts;
+    }
+
+    return filteredType;
+}
 
 
 
@@ -358,6 +374,11 @@ function totalWorkouts() {
 createWorkoutBtn.addEventListener('click', () => {
     const card = createWorkoutCard();
     document.body.appendChild(card);
+})
+
+// Filter logged workouts
+filterSelect.addEventListener('change', (event) => {
+
 })
 
 
