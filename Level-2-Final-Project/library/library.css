@@ -474,7 +474,7 @@ header h3 {
    DYNAMIC EXERCISE CONTENT
 ======================================== */
 
-/* Styles headings if added to exercise items */
+/* Styles headings */
 
 #exercise-list li h3,
 #exercise-list li h4 {
@@ -483,24 +483,13 @@ header h3 {
     color: var(--color-text);
 }
 
-/* Styles descriptions if added to exercise items */
+/* Styles descriptions*/
 
 #exercise-list li p {
     font-size: 0.85rem;
     font-weight: 400;
     line-height: 1.6;
     color: var(--color-text-secondary);
-}
-
-/* Styles exercise images if provided by the API */
-
-#exercise-list li img {
-    width: 100%;
-    max-width: 240px;
-    height: auto;
-
-    margin-top: 8px;
-    border-radius: var(--radius-sm);
 }
 
 
