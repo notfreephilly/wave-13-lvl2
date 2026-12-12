@@ -9,7 +9,8 @@ function addMessage() {
     const firstName = document.getElementById('f-name').value.trim();
     const lastName = document.getElementById('l-name').value.trim();
     const email = document.getElementById('email').value.trim();
-    const phone = Number(document.getElementById('phone').value)
+    const phone = document.getElementById('phone').value.trim() // UPDATE: to check for hyphens and parenthesis in input
+    // const phone = Number(document.getElementById('phone').value)
     const message = document.getElementById('message').value.trim()
 
     // Validate contact form before pushing to contactMsg array
@@ -39,9 +40,10 @@ function checkMessage(fname, lname, email, phone, message) {
         errorMsg.push("Message must be 50 or more characters")
     }
     if (!email.includes('@') || !email.includes('.')) {
-        errorMsg.push("Must use @ or . when typing email")
+        errorMsg.push("Missiing '@` or '.'")
     }
 
+    // Needs fix
     if (isNaN(phone) === false) {
         errorMsg.push("Use number digits only")
     }
@@ -51,30 +53,30 @@ function checkMessage(fname, lname, email, phone, message) {
 }
 
 function saveMessage(contactData, errorMsg, event) {
-    if (!errorMsg) {
+    if (errorMsg.length > 0) {
+        alert(errorMsg.join('\n')) // display error message before save
         return;
     }
 
     localStorage.setItem("contactData", JSON.stringify(contactData));
-    alert("Message delivered!");
+    alert("Message saved!");
     event.target.reset() // reset the form after save
 }
 
 function loadMessage() {
     const parsedData = JSON.parse(localStorage.getItem("contactData"));
-    if (parsedData !== null) {
-        contactMsg = parsedData;
+    // Fixed to return an empty string if parsed data is null
+    if (parsedData === null) {
+        return [];
     }
 
     return parsedData;
 }
 
-contactMsg = loadMessage()
 
 
 form.addEventListener('submit', (event) => {
     event.preventDefault();
     const msg = addMessage();
-    console.log(msg);
     saveMessage(contactMsg, msg, event)
 })
