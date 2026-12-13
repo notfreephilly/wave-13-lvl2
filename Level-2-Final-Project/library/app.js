@@ -22,26 +22,93 @@ const nextBtn = document.getElementById('next-page')
 const currPage = document.getElementById('page-info')
 
 
-// async function fetchExercises() {
-
-//     try {
-//         const response = await axios.get(`https://wger.de/api/v2/exercise/muscles`)
-//         console.log(response.data);
-
-//     }
 
 
+async function getExercises() {
+    try {
+        const response = await axios.get(`https://wger.de/api/v2/exerciseinfo/`)
+
+        const results = response.data.results;
+
+        // create a new array that returns properties we need from results and returns an object
+        const exerciseInfo = results.map((exercise) => {
+            // get english
+            const english = exercise.translations.find((tr) => {
+                return tr.language === 2;
+            })
+
+            // get equipment
+            const equipment = exercise.equipment.map((eq) => {
+                return eq.name;
+            })
+
+            const muscle = exercise.muscles.map((m) => {
+                return m.name_en;
+            })
+
+            // exercise item object
+            const exerciseItem = {
+                name: english.name,
+                equipment: equipment,
+                muscle: muscle
+            }
+            return exerciseItem
+
+        })
+
+        exercises = exerciseInfo
+
+        loadingMsg.hidden = false;
+        console.log(exercises);
+
+        renderExercise(exercises);
+        loadingMsg.hidden = true;
 
 
-//     catch (error) {
+    }
+    catch (error) {
+        if (error.response && error.response.status === 404) {
+            errorMsg.hidden = false;
+        } else if (error.response) {
+            emptyMsg.hidden = false;
+        } else {
+            errorMsg.textContent = `Network error: ${error.message}`
+            error.hidden = false;
+        }
 
-//     }
-// }
-
-
-
-function createExerciseRow(exercise) {
-    const exerciseRow = document.createElement('li');
-
-    exerciseRow.innerHTML = ``
+    }
 }
+
+getExercises()
+
+
+
+
+
+// create an individual list element
+function createExerciseElement(exercise) {
+    // const { }
+
+    const exerciseEl = document.createElement('li');
+
+    // To Do: Use data from API to place inside elements
+    exerciseEl.innerHTML = `
+
+    <h3>Excercise name_en</h3>
+    <p>muscle name - muscle equipment</p>
+    `
+
+    return exerciseEl;
+}
+
+
+function renderExercise() {
+    exerciseList.innerHTML = "";
+
+    exercises.foreEach((exercise) => {
+        exerciseList.append(createExerciseElement(exercise))
+    })
+}
+
+
+// renderExercise()
