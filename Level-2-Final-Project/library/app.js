@@ -25,44 +25,59 @@ const currPage = document.getElementById('page-info')
 
 
 async function getExercises() {
+    loadingMsg.hidden = false;
+
     try {
+
         const response = await axios.get(`https://wger.de/api/v2/exerciseinfo/`)
 
         const results = response.data.results;
 
         // create a new array that returns properties we need from results and returns an object
         const exerciseInfo = results.map((exercise) => {
+
             // get english
             const english = exercise.translations.find((tr) => {
                 return tr.language === 2;
             })
+
+            // get ID
+            const workoutID = exercise.id
+
+            // get category
+            const category = exercise.category.name.toLowerCase();
+
 
             // get equipment
             const equipment = exercise.equipment.map((eq) => {
                 return eq.name;
             })
 
+            // get muscles
             const muscle = exercise.muscles.map((m) => {
                 return m.name_en;
             })
 
             // exercise item object
             const exerciseItem = {
+                id: workoutID,
                 name: english.name,
+                category: category,
                 equipment: equipment,
-                muscle: muscle
+                muscle: muscle,
+                desc: english.description
             }
+
             return exerciseItem
 
         })
 
         exercises = exerciseInfo
 
-        loadingMsg.hidden = false;
+
         console.log(exercises);
 
         renderExercise(exercises);
-        loadingMsg.hidden = true;
 
 
     }
@@ -72,11 +87,14 @@ async function getExercises() {
         } else if (error.response) {
             emptyMsg.hidden = false;
         } else {
-            errorMsg.textContent = `Network error: ${error.message}`
-            error.hidden = false;
+            errorMsg.hidden = false;
         }
+        console.error(error)
+        // emptyMsg.hidden = true;
+        // errorMsg.hidden = true;
 
     }
+    loadingMsg.hidden = true;
 }
 
 getExercises()
