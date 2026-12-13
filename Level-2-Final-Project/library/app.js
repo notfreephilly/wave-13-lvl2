@@ -1,8 +1,7 @@
 console.log("App is running");
 
 let exercises = [];
-let currentPage = 1;
-const itemsPerPage = 10;
+
 
 // Filtering
 const filterSelect = document.getElementById('filter-select');
@@ -17,6 +16,11 @@ const emptyMsg = document.getElementById('empty-message')
 const exerciseList = document.getElementById('exercise-list')
 
 // Pagination
+let currentPage = 1;
+const itemsPerPage = 10;
+let totalExercises;
+let nextPage;
+let prevPage;
 const prevBtn = document.getElementById('prev-page')
 const nextBtn = document.getElementById('next-page')
 const currPage = document.getElementById('page-info')
@@ -28,12 +32,15 @@ async function getExercises() {
     loadingMsg.hidden = false;
 
     try {
+        const response = await axios.get(`https://wger.de/api/v2/exerciseinfo/?limit=10&offset=0`)
 
-        const response = await axios.get(`https://wger.de/api/v2/exerciseinfo/`)
+        // Destructuring and reassigning for pagination use
+        const { count, previous, next } = response.data;
 
         const results = response.data.results;
-
-        // create a new array that returns properties we need from results and returns an object
+        // Using the results from the API to create an object from the necessary properties
+        // the reassigning the exercises array to a new array that holds the newly created objects
+        // then we render the objects afterwards :)
         const exerciseInfo = results.map((exercise) => {
 
             // get english
@@ -82,8 +89,14 @@ async function getExercises() {
 
         renderExercise()
 
+        // reassign variable to destructured values
+        totalExercises = count;
+        nextPage = next;
+        prevPage = previous;
 
-
+        console.log("total items: ", totalExercises);
+        console.log("next page url: ", nextPage);
+        console.log("previous page url: ", prevPage);
 
     }
     catch (error) {
@@ -160,7 +173,6 @@ function renderExercise() {
     const filtered = filteredExercises()
 
     filtered.forEach((exercise) => {
-        console.log("creating", exercise.name);
         exerciseList.append(createExerciseElement(exercise))
     })
 }
