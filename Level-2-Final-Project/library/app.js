@@ -58,6 +58,11 @@ async function getExercises() {
                 return m.name_en;
             })
 
+            // get image
+            const image = exercise.images.map((img) => {
+                return img.image;
+            })
+
             // exercise item object
             const exerciseItem = {
                 id: workoutID,
@@ -65,7 +70,8 @@ async function getExercises() {
                 category: category,
                 equipment: equipment,
                 muscle: muscle,
-                desc: english.description
+                desc: english.description,
+                image: image,
             }
 
             return exerciseItem
@@ -104,20 +110,20 @@ async function getExercises() {
 
 // create an individual list element
 function createExerciseElement(exercise) {
-    const { name, category, equipment, muscle, desc } = exercise;
+    const { name, category, equipment, muscle, desc, image } = exercise;
 
+    // Variable to check conditions in the exercise element
     const hasEquipment = equipment.length > 0;
     const hasMuscles = muscle.length > 0;
-    const hasDescription = desc !== ""
+    const hasDescription = desc !== "";
 
 
-
-
+    // Creating the list element and adding html elements
     const exerciseEl = document.createElement('li');
 
-
     exerciseEl.innerHTML = `
-    <h3>${name}</h3>
+    <h2>${name}</h2>
+    <img src="${image}"></img>
     <h4>${category}</h4>
     <p>${hasMuscles ? muscle : "Full body"} - ${hasEquipment ? equipment : "Equipment optional"}</p>
     <p>${hasDescription ? desc : "No description"}</p>
