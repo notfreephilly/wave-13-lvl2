@@ -77,7 +77,7 @@ async function getExercises() {
 
         console.log(exercises);
 
-        renderExercise(exercises);
+        // renderExercise(exercises);
 
 
     }
@@ -97,7 +97,6 @@ async function getExercises() {
     loadingMsg.hidden = true;
 }
 
-getExercises()
 
 
 
@@ -105,19 +104,40 @@ getExercises()
 
 // create an individual list element
 function createExerciseElement(exercise) {
-    // const { }
+    const { name, category, equipment, muscle, desc } = exercise;
 
     const exerciseEl = document.createElement('li');
 
     // To Do: Use data from API to place inside elements
-    exerciseEl.innerHTML = `
 
-    <h3>Excercise name_en</h3>
-    <p>muscle name - muscle equipment</p>
+    exerciseEl.innerHTML = `
+    <h3>${name}</h3>
+    <h4>${category}</h4>
+    <p>${muscle} - ${equipment}</p>
+    <p>${desc}</p>
     `
 
     return exerciseEl;
 }
+
+
+
+function filteredExercises() {
+    const selected = filterSelect.value;
+    const filtered = exercises.filter((e) => {
+        return e.category === selected;
+    })
+
+    if (selected === "") {
+        return exercises;
+    };
+
+    return filtered;
+}
+
+console.log(filteredExercises());
+
+
 
 
 function renderExercise() {
@@ -129,4 +149,4 @@ function renderExercise() {
 }
 
 
-// renderExercise()
+renderExercise()
