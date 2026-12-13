@@ -2,7 +2,7 @@ console.log("App is running");
 
 let exercises = [];
 let currentPage = 1;
-const itemsPerPage = 15;
+const itemsPerPage = 10;
 
 // Filtering
 const filterSelect = document.getElementById('filter-select');
@@ -74,10 +74,9 @@ async function getExercises() {
 
         exercises = exerciseInfo
 
+        renderExercise()
 
-        console.log(exercises);
 
-        // renderExercise(exercises);
 
 
     }
@@ -94,6 +93,7 @@ async function getExercises() {
         // errorMsg.hidden = true;
 
     }
+
     loadingMsg.hidden = true;
 }
 
@@ -106,15 +106,21 @@ async function getExercises() {
 function createExerciseElement(exercise) {
     const { name, category, equipment, muscle, desc } = exercise;
 
+    const hasEquipment = equipment.length > 0;
+    const hasMuscles = muscle.length > 0;
+    const hasDescription = desc !== ""
+
+
+
+
     const exerciseEl = document.createElement('li');
 
-    // To Do: Use data from API to place inside elements
 
     exerciseEl.innerHTML = `
     <h3>${name}</h3>
     <h4>${category}</h4>
-    <p>${muscle} - ${equipment}</p>
-    <p>${desc}</p>
+    <p>${hasMuscles ? muscle : "Full body"} - ${hasEquipment ? equipment : "Equipment optional"}</p>
+    <p>${hasDescription ? desc : "No description"}</p>
     `
 
     return exerciseEl;
@@ -124,29 +130,36 @@ function createExerciseElement(exercise) {
 
 function filteredExercises() {
     const selected = filterSelect.value;
-    const filtered = exercises.filter((e) => {
-        return e.category === selected;
-    })
-
     if (selected === "") {
         return exercises;
     };
 
+    const filtered = exercises.filter((e) => {
+        return e.category === selected;
+    })
+
+
     return filtered;
 }
 
-console.log(filteredExercises());
+// console.log(filteredExercises());
 
 
 
 
 function renderExercise() {
+
     exerciseList.innerHTML = "";
 
-    exercises.foreEach((exercise) => {
+    const filtered = filteredExercises()
+
+    filtered.forEach((exercise) => {
+        console.log("creating", exercise.name);
         exerciseList.append(createExerciseElement(exercise))
     })
 }
 
+filterSelect.addEventListener('change', renderExercise)
 
-renderExercise()
+
+getExercises()
