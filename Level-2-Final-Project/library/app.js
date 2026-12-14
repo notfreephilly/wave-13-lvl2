@@ -27,13 +27,16 @@ const currPage = document.getElementById('page-info')
 
 
 
-
-async function getExercises() {
+// defualt parametter since next and prev urls will be passed as arguments later on
+async function getExercises(url = `https://wger.de/api/v2/exerciseinfo/?limit=10&offset=0`) {
     loadingMsg.hidden = false;
 
     try {
-        const response = await axios.get(`https://wger.de/api/v2/exerciseinfo/?limit=10&offset=0`)
+        const response = await axios.get(url)
 
+
+        // console.log("api previous url: ", response.data.previous)
+        // console.log("api next url: ", response.data.next)
         // Destructuring and reassigning for pagination use
         const { count, previous, next } = response.data;
 
@@ -94,10 +97,6 @@ async function getExercises() {
         nextPage = next;
         prevPage = previous;
 
-        console.log("total items: ", totalExercises);
-        console.log("next page url: ", nextPage);
-        console.log("previous page url: ", prevPage);
-
     }
     catch (error) {
         if (error.response && error.response.status === 404) {
@@ -114,10 +113,49 @@ async function getExercises() {
     }
 
     loadingMsg.hidden = true;
+    updatePagination()
+
+
 }
 
 
 
+async function paginateExercises(direction) {
+    // determine direction and check if url exists
+    // get exercises on next page
+    // increment/decrement page number
+    if (direction === "next" && nextPage) {
+        await getExercises(nextPage);
+        currentPage++;
+    } else if (direction === "previous" && prevPage) {
+        await getExercises(prevPage);
+        currentPage--;
+    }
+    updatePagination()
+
+}
+
+// prev and next button event listeners
+prevBtn.addEventListener('click', () => {
+    paginateExercises("previous")
+})
+nextBtn.addEventListener('click', () => {
+    paginateExercises("next")
+})
+
+
+function updatePagination() {
+    // check if there is no url string for both buttons
+    prevBtn.disabled = !prevPage;
+    nextBtn.disabled = !nextPage;
+
+    // get total number of pages and round up 
+    const total = Math.ceil(totalExercises / itemsPerPage)
+
+    // update page numbers
+    currPage.textContent = `${currentPage} of ${total}`;
+
+}
 
 
 
